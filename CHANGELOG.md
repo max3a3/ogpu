@@ -1,5 +1,61 @@
 # Changelog
 
+## 0.21.0
+
+Stencil buffering.
+
+### Added
+
+- **Stencil buffering.** `new Renderer({ stencil: true })` (or a RenderTarget with a stencil
+  `depthFormat`), Mesh `state.stencilFront` / `stencilBack` and `mesh.stencilRef`. Example:
+  `?src=stencil`.
+
+## 0.20.1
+
+The canvas is sized before `ready` resolves, closing a boot race that left apps reading a
+300×150 canvas.
+
+### Fixed
+
+- **Canvas size at boot.** Until the Renderer's first `ResizeObserver` callback the canvas kept
+  its 300×150 default, and that callback can land after an app has finished `init`. Anything that
+  read `canvas.width`/`height` in between was sized wrong: `renderbundle`'s camera kept a 2:1
+  aspect on a 16:9 canvas (the scene squashed 11%) until the window was resized, and render
+  targets sized there rendered their first frames at 300×150. The Renderer now sizes the canvas
+  and depth texture in `init`, before `ready`, from `getBoundingClientRect()` × `devicePixelRatio`
+  (with the `dpr` cap), rounded like the resize path.
+- **Examples** size from `renderer.addResizeHandler` plus one direct call, instead of
+  `window` `resize` and a `setTimeout(handleResize, 150–350)` that raced the observer.
+
+### Changed
+
+- **`addResizeHandler`** fires only when the canvas backing size actually changes. A resize
+  entry that computes the current size (normally the observer's first callback, now that `init`
+  pre-sizes) no longer re-fires handlers or remakes the depth texture. A handler added after
+  `ready` therefore isn't called until a real resize: call it once yourself to size from the
+  current canvas, as the examples do.
+
+## 0.20.0
+
+`Renderer` `dpr` is back as an opt-in canvas cap that works on every browser; the default is
+unchanged. Terser README.
+
+### Added
+
+- **`dpr` on `Renderer`** (option, `renderer.dpr = n` at runtime, or `?dpr=` in the URL): caps the
+  canvas at `min(dpr, display)` px per CSS px, and the browser stretches it onto the page. For apps
+  with no post chain to put a render scale in. Unset (the default), the canvas stays the display's
+  pixel grid, as in 0.19.0, and render resolution remains the app's. Unlike the pre-0.19 option it
+  applies on Chrome and Edge too: it scales the device box instead of losing to it. The display's
+  ratio is measured from the resize entry (device box ÷ CSS box), not `devicePixelRatio`, so the
+  cap never lands above the real pixel grid (headless DPR emulation reports the two differently).
+  A `dpr` at or above the display's ratio keeps the exact device box.
+
+### Docs
+
+- README rewritten tersely; the engine-block and pipeline detail now lives only in `AGENTS.md`
+  and `src/core/CLAUDE.md`.
+
 ## 0.19.0
 
 Breaking. The canvas is always the display's pixel grid; render resolution belongs to the app.
@@ -561,7 +617,7 @@ unchanged within noise. Screenshots of every example match 0.10.1.
 ### Added
 
 - **Scissor testing** (also released on the 0.8 line as 0.8.1). `node.scissor = { x, y, width,
-  height }` on any `Transform` clips it and its subtree; nested scissors intersect, and a draw
+height }` on any `Transform` clips it and its subtree; nested scissors intersect, and a draw
   clipped to nothing is skipped. Units are attachment pixels (device px on the canvas, texels
   on a RenderTarget), origin top-left; rects are rounded and clamped to the target, and a
   scissor with a non-finite field is ignored with one warning. `setScissorRect` is only issued

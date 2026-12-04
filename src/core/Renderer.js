@@ -5,7 +5,7 @@ import { getPromise } from '@utils/utils';
 import { PerDrawBuffer, CAMERA_SIZE, OBJECT_SIZE, TIME_SIZE, TIME_BINDING_SIZE } from './PerDrawBuffer.js';
 import { PipelineRegistry } from './PipelineRegistry.js';
 import { BoundState, bindPassGroups } from './Mesh.js';
-import { TextureFormat, AlphaMode } from './GPUEnums.js';
+import { TextureFormat, AlphaMode, formatHasDepth, formatHasStencil } from './GPUEnums.js';
 import { FullscreenTriangle } from './primitives/FullscreenTriangle.js';
 import { Quad } from './primitives/Quad.js';
 
@@ -14,13 +14,20 @@ const _scissor = { x: 0, y: 0, width: 0, height: 0 }; // reused per draw, consum
 const tempVec3 = /* @__PURE__ */ new Vec3(0, 0, 0);
 
 export class Renderer {
-    constructor({ canvas = null, transparent = false, depth = true, perDrawSize = 1 << 20 } = {}) {
+    // stencil: the canvas depth texture is depth24plus-stencil8, so meshes can use
+    // state.stencilFront/stencilBack + stencilRef when drawn to the canvas
+    constructor({ canvas = null, dpr = null, transparent = false, depth = true, stencil = false, perDrawSize = 1 << 20 } = {}) {
         this.canvas = canvas;
+        // cap on the canvas's px per CSS px; null = the display's own grid (render resolution is
+        // then the app's: targets at canvas × scale, the last pass resamples). ?dpr=1.5 overrides.
+        const dprParam = Number(new URLSearchParams(location.search).get('dpr'));
+        this._dpr = dprParam > 0 ? dprParam : dpr > 0 ? dpr : null;
         this.width = 2;
         this.height = 2;
         this.perDrawSize = perDrawSize;
 
         this.depth = depth;
+        this.depthFormat = stencil ? TextureFormat.DEPTH24PLUS_STENCIL8 : TextureFormat.DEPTH24PLUS;
         this.transparent = transparent;
         this.setClearColor();
 
@@ -188,6 +195,11 @@ export class Renderer {
 
         this._createEngineResources();
 
+        // A canvas is 300x150 until the first ResizeObserver callback, which can land
+        // after an app has finished init and drawn its first frames (run-to-run
+        // flake). Size it now, before `ready` resolves, as handleResize would.
+        this._presize();
+
         this.isReady = true;
         this._initialized = true;
 
@@ -351,7 +363,7 @@ export class Renderer {
 
         this.depthTexture = this.gpu.device.createTexture({
             size: [this.gpu.canvas.width, this.gpu.canvas.height],
-            format: TextureFormat.DEPTH24PLUS,
+            format: this.depthFormat,
             usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING,
         });
         this._depthView = null;
@@ -368,31 +380,65 @@ export class Renderer {
         document.addEventListener('visibilitychange', this.handleVisibilityChange);
     }
 
-    // The canvas is always the display's own pixel grid; render resolution is the app's
-    // (render targets at canvas × scale, the last pass resamples onto the canvas).
+    get dpr() {
+        return this._dpr;
+    }
+
+    // resizes now: a ResizeObserver only fires when the box changes
+    set dpr(value) {
+        this._dpr = value > 0 ? value : null;
+        if (this._lastResize) this.handleResize([this._lastResize]);
+    }
+
+    // handleResize's size from the CSS box now: devicePixelContentBoxSize only comes with an
+    // observer entry, so this is getBoundingClientRect x devicePixelRatio (capped by dpr),
+    // rounded the same way. The first observer callback then finds nothing to change.
+    _presize() {
+        const rect = this.canvas.getBoundingClientRect();
+        const ratio = this._dpr ? Math.min(this._dpr, devicePixelRatio) : devicePixelRatio;
+        const max = this.gpu.device.limits.maxTextureDimension2D;
+        this.canvas.width = this.width = Math.max(1, Math.min(Math.round(rect.width * ratio), max));
+        this.canvas.height = this.height = Math.max(1, Math.min(Math.round(rect.height * ratio), max));
+        this.depth && this.createDepthTexture();
+    }
+
+    // The canvas is the display's own pixel grid, or `dpr` px per CSS px when that is lower.
     // devicePixelContentBoxSize is exact (no rounding seam against the CSS box); Safari lacks it.
+    // The display's ratio is measured from the entry, not devicePixelRatio: the two disagree
+    // under headless DPR emulation, and a cap must never land above the real grid.
     handleResize = (entries) => {
+        let changed = false;
         for (const entry of entries) {
+            const css = entry.contentBoxSize[0];
             const device = entry.devicePixelContentBoxSize?.[0];
-            const box = device || entry.contentBoxSize[0];
-            const scale = device ? 1 : devicePixelRatio;
+            const box = device || css;
+            const display = device ? device.inlineSize / css.inlineSize || 1 : devicePixelRatio;
+            const ratio = this._dpr ? Math.min(this._dpr, display) : display;
+            const scale = device ? ratio / display : ratio;
             const width = Math.round(box.inlineSize * scale);
             const height = Math.round(box.blockSize * scale);
             const canvas = entry.target;
-            canvas.width = this.width = Math.max(1, Math.min(width, this.gpu.device.limits.maxTextureDimension2D));
-            canvas.height = this.height = Math.max(1, Math.min(height, this.gpu.device.limits.maxTextureDimension2D));
+            if (canvas === this.canvas) this._lastResize = entry;
+            const w = Math.max(1, Math.min(width, this.gpu.device.limits.maxTextureDimension2D));
+            const h = Math.max(1, Math.min(height, this.gpu.device.limits.maxTextureDimension2D));
+            // already this size (init pre-sized the canvas): nothing changed, so don't
+            // remake the depth texture or tell subscribers a resize happened
+            if (canvas === this.canvas && w === this.width && h === this.height && canvas.width === w && canvas.height === h) continue;
+            canvas.width = this.width = w;
+            canvas.height = this.height = h;
+            changed = true;
 
             this.depth && this.createDepthTexture();
         }
         // Fire after width/height land so subscribers (e.g. camera aspect) see
-        // the real backing size, not the canvas default. This is the first
-        // honest size — no setTimeout race.
-        for (const cb of this.resizeHandlers) cb(this.width, this.height);
+        // the new backing size.
+        if (changed) for (const cb of this.resizeHandlers) cb(this.width, this.height);
     };
 
-    // Fired whenever the canvas backing store resizes (including the first
-    // ResizeObserver callback after boot). Receives (width, height). Returns
-    // an unsubscribe fn.
+    // Fired whenever the canvas backing store changes size. The canvas is already
+    // sized when `ready` resolves, so a handler added then isn't called until a real
+    // resize: call it once yourself to size from the current canvas. Receives
+    // (width, height). Returns an unsubscribe fn.
     addResizeHandler(cb) {
         this.resizeHandlers.add(cb);
         return () => this.resizeHandlers.delete(cb);
@@ -753,7 +799,8 @@ export class Renderer {
     // Attachments for a RenderTarget/MRT draw: one color attachment per target
     // texture — with MSAA the multisampled texture is the view and the plain one
     // is the resolve target. Depth only if the target owns a depth texture.
-    _targetPassDescriptor(target, { loadOp, storeOp, depthLoadOp, depthStoreOp }) {
+    _targetPassDescriptor(target, ops) {
+        const { loadOp, storeOp } = ops;
         const msaa = target.msaaTextures.length > 0;
 
         const colorAttachments = [];
@@ -772,18 +819,36 @@ export class Renderer {
 
         return {
             colorAttachments,
-            depthStencilAttachment: {
-                view: target?.depthView?.(),
-                depthClearValue: 1.0,
-                depthLoadOp,
-                depthStoreOp,
-            },
+            depthStencilAttachment: this._depthStencilAttachment(target.depthView(), target.depthTexture.format, ops),
         };
+    }
+
+    // Depth ops only on a format with depth, stencil ops only on one with stencil:
+    // the spec rejects either kind on a format without that aspect.
+    _depthStencilAttachment(view, format, ops) {
+        const attachment = { view };
+        if (formatHasDepth(format)) {
+            attachment.depthClearValue = 1.0;
+            attachment.depthLoadOp = ops.depthLoadOp;
+            attachment.depthStoreOp = ops.depthStoreOp;
+        }
+        if (formatHasStencil(format)) {
+            // the spec keeps the low 8 bits (every stencil format is 8-bit)
+            if (ops.stencilClearValue > 0xff && !this._warnedStencilClear) {
+                this._warnedStencilClear = true;
+                console.warn(`[renderer] stencilClearValue ${ops.stencilClearValue} is beyond the 8-bit stencil — it clears to ${ops.stencilClearValue & 0xff}`);
+            }
+            attachment.stencilClearValue = ops.stencilClearValue;
+            attachment.stencilLoadOp = ops.stencilLoadOp;
+            attachment.stencilStoreOp = ops.stencilStoreOp;
+        }
+        return attachment;
     }
 
     // Attachments for a direct draw into the currently bound canvas, with the
     // engine-owned depth texture.
-    _canvasPassDescriptor({ loadOp, storeOp, depthLoadOp, depthStoreOp }) {
+    _canvasPassDescriptor(ops) {
+        const { loadOp, storeOp } = ops;
         // size against the BOUND canvas, not this.width/height — those track the
         // default canvas only (see setContext).
         const { width, height } = this.gpu.canvas;
@@ -806,12 +871,7 @@ export class Renderer {
         // an attachment with an undefined view fails validation.
         if (this.depthTexture) {
             this._depthView ??= this.depthTexture.createView();
-            renderPassDescriptor.depthStencilAttachment = {
-                view: this._depthView,
-                depthClearValue: 1.0,
-                depthLoadOp,
-                depthStoreOp,
-            };
+            renderPassDescriptor.depthStencilAttachment = this._depthStencilAttachment(this._depthView, this.depthTexture.format, ops);
         }
 
         return renderPassDescriptor;
@@ -875,7 +935,7 @@ export class Renderer {
     // Optional — without it, pipelines compile synchronously on first draw.
     compile({ scene, target = null } = {}) {
         if (!this.isReady) return Promise.resolve();
-        const passInfo = target ? this._targetPassInfo(target) : this._canvasPassInfo(this.depth ? TextureFormat.DEPTH24PLUS : null);
+        const passInfo = target ? this._targetPassInfo(target) : this._canvasPassInfo(this.depth ? this.depthFormat : null);
         const pending = [];
         scene.traverse((node) => {
             if (node.shader && node.geometry) {
@@ -899,6 +959,10 @@ export class Renderer {
         storeOp = 'store',
         depthLoadOp = 'clear',
         depthStoreOp = 'store',
+        // used only when the depth attachment has a stencil aspect
+        stencilLoadOp = 'clear',
+        stencilStoreOp = 'store',
+        stencilClearValue = 0,
         timing = false,
         encoder = null,
         frustumCull = true,
@@ -932,7 +996,7 @@ export class Renderer {
                 scene?.updateMatrixWorld?.();
             }
 
-            const ops = { loadOp, storeOp, depthLoadOp, depthStoreOp };
+            const ops = { loadOp, storeOp, depthLoadOp, depthStoreOp, stencilLoadOp, stencilStoreOp, stencilClearValue };
             const renderPassDescriptor = target ? this._targetPassDescriptor(target, ops) : this._canvasPassDescriptor(ops);
 
             // after the descriptor: it may (re)create the bound canvas's depth texture

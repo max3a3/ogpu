@@ -21,11 +21,17 @@ KTX load — all guarded so they don't repeat); every later call re-acquires a
 device and runs `_restore()` instead. KTX is loaded once (`if (!window.ktx)`);
 `TimingHelper` is device-bound and remade each time.
 
-Canvas size: always the display's pixel grid — `devicePixelContentBoxSize`, or
-`contentBoxSize × devicePixelRatio` on Safari. There is no `dpr` option (0.19.0):
-render resolution belongs to the app (render into a target at `canvas × scale`, then
-resample onto the canvas). Headless Chromium's emulated DPR reports the device box in
-CSS px, so test sizing with synthetic `handleResize` entries.
+Canvas size: by default the display's pixel grid — `devicePixelContentBoxSize`, or
+`contentBoxSize × devicePixelRatio` on Safari — and render resolution belongs to the app
+(render into a target at `canvas × scale`, then resample onto the canvas), which keeps
+anything drawn after the resample on the real grid. `dpr` (option, `renderer.dpr = n` at
+runtime, or `?dpr=` in the URL) caps the canvas instead, for apps with no post chain: the
+canvas becomes `min(dpr, display)` px per CSS px and the browser stretches it. The display
+ratio is measured from the observer entry (device box ÷ CSS box), not read from
+`devicePixelRatio` — the two disagree under headless DPR emulation, and `CSS × dpr` there
+lands the canvas above the real grid. A `dpr` at or above the display's ratio keeps the exact
+device box; the setter re-runs the last resize. Headless Chromium's emulated DPR reports the
+device box in CSS px, so test sizing with synthetic `handleResize` entries.
 
 ## Device-loss recovery
 
@@ -246,12 +252,46 @@ you must pass `{data, stride}` explicitly.
 `node.scissor = { x, y, width, height }` clips that node and its whole subtree;
 nested scissors intersect (`Renderer.resolveScissor`), and a draw clipped to
 nothing is skipped before `draw()`. Units are **attachment pixels**: device px on
-the canvas (multiply CSS px by `devicePixelRatio`), texels on a RenderTarget, origin
+the canvas (multiply CSS px by `canvas.width / canvas.clientWidth`, which is `devicePixelRatio` unless `dpr` caps it), texels on a RenderTarget, origin
 top-left. Values are rounded and clamped to the target, so an oversized rect is
 safe; a non-finite field makes that scissor ignored (one warning). Scissor is
 sticky pass state: the renderer only calls `setScissorRect` when the resolved
 rect changes, so a scene without scissors costs no extra calls. It applies to
 `render()` only, not to `blit`/fullscreen passes, which set their own state.
+
+## Stencil — pipeline state + a per-mesh reference
+
+A pass has stencil only if its depth attachment format does: the canvas with
+`new Renderer({ stencil: true })` (depth24plus-stencil8; `renderer.depthFormat`),
+a RenderTarget with `depthTexture: true, depthFormat: 'depth24plus-stencil8'`
+(or `depth32float-stencil8`, feature-gated, or `stencil8`). The pass descriptors
+set depth ops only on formats with depth and stencil ops only on formats with
+stencil (`_depthStencilAttachment`; the spec rejects ops for a missing aspect,
+so the old depth-only descriptor failed on any stencil format). `render()`
+takes `stencilLoadOp` / `stencilStoreOp` / `stencilClearValue` ('clear',
+'store', 0).
+
+The test and ops are `state.stencilFront` / `stencilBack` (GPUStencilFaceState;
+one alone serves both faces) plus `stencilReadMask` / `stencilWriteMask` — in
+the pipeline key, frozen with the state. The **reference** is `mesh.stencilRef`:
+`setStencilReference` is pass state, so one pipeline serves every reference and
+changing it builds nothing. Every stencil format is 8-bit: a reference above
+255 keeps its low 8 bits (256 acts as 0; warns once per mesh), and a negative
+or non-finite one throws on assignment (`setStencilReference` would throw
+mid-pass, EnforceRange); `stencilClearValue` above 255 warns the same way.
+Mesh.draw sets it only for stencil meshes and only when it differs from the
+BoundState's (a pass starts at 0; `executeBundles` keeps it). A stencil mesh
+drawn into a pass without stencil (a shadow map, say) draws unmasked, with a
+warning per pipeline. Bundle encoders have no `setStencilReference`:
+RenderBundleGroup meshes replay at the pass's 0 (warns once on another value).
+
+Order is the app's: mask writers (`writeMask: 0, depthWrite: false`, a 'replace'
+passOp) must draw before the meshes that test them — give them a lower
+`renderOrder` in the opaque bucket. Sampling a depth-stencil texture needs a
+view with `aspect: 'depth-only'`. Two paths still assume depth24plus:
+`RenderPipeline`'s default `depthStencil: {}` (give it `format:
+renderer.depthFormat` to draw into a stencil pass) and `blit`'s `depthView`
+(depth ops only: don't hand it a stencil attachment). `examples/stencil/`.
 
 ## Mesh / Shader / state — who owns what
 
