@@ -35,3 +35,11 @@ export declare function squashStretch(phase: number, amount: number): number;
 export declare function easeOutCubic(u: number): number;
 export declare function keyed(t01: number, keys: [number, number, string?][]): number;
 export declare function pulseWindow(t01: number, start: number, end: number): number;
+
+export interface EventQueue<T> {
+    emit(e: T): void;
+    drain(): T[];
+    clear(): void;
+}
+
+export declare function createEventQueue<T>(): EventQueue<T>;

@@ -362,6 +362,22 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - fn `keyed(t01, keys)`
 - fn `pulseWindow(t01, start, end)`
 
+### src/modules/gamelib/app/canvas-texture.js
+- fn `makeCanvas(size, draw)`
+- fn `canvasTexture(gpu, label, size, draw, { format = 'rgba8unorm-srgb', generateMipmaps = true, flipY = tru…)`
+
+### src/modules/gamelib/app/debug-hook.js
+- fn `installDebugHook(target, { step, ...extra })`
+
+### src/modules/gamelib/app/events.js
+- fn `createEventQueue()`
+
+### src/modules/gamelib/app/lifecycle.js
+- fn `createAppLifecycle(renderer, { build, detach, onError })`
+
+### src/modules/gamelib/app/quality.js
+- fn `createQualityStore({ tiers, storageKey, search = '', storage = null, defaultTier = 'med' })`
+
 ### src/modules/gamelib/app/rng.js
 - fn `mulberryStep(a)`
 - fn `mulberry32(seed)`
@@ -396,6 +412,10 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { plainVariant } from './lighting/variant.js'
 - re-export { createMaterials, hexRgb, registerMeshMaterial } from './lighting/materials.js'
 - re-export { createLighting } from './lighting/lights.js'
+- re-export { createQualityStore } from './app/quality.js'
+- re-export { createAppLifecycle } from './app/lifecycle.js'
+- re-export { installDebugHook } from './app/debug-hook.js'
+- re-export { canvasTexture, makeCanvas } from './app/canvas-texture.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -443,6 +463,7 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { mulberry32, mulberryStep } from './app/rng.js'
 - re-export { createPool, dragIntegrator, ballistic } from './particles/pool.js'
 - re-export { walkSwing, bob, squashStretch, keyed, pulseWindow, easeOutCubic } from './anim/pose.js'
+- re-export { createEventQueue } from './app/events.js'
 
 ### src/modules/gsplat/GaussianSplat.js
 - **class GaussianSplat** extends Mesh

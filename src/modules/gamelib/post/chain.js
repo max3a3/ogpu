@@ -121,7 +121,7 @@ export function createPostChain(renderer, gpu, opts = {}) {
         target: sceneRT,
         get width() { return sceneRT.width; },
         get height() { return sceneRT.height; },
-        get passes() { return cfg.bloom.enabled ? 5 : 3; }, // scene + blur + (bright + gauss) + final
+        get passes() { return (cfg.bloom.enabled ? 5 : 3) + (opts.extraPasses ?? 0); }, // scene + blur + (bright + gauss) + final (+ game passes outside the chain, e.g. shadow heightfield)
         configure(partial = {}) {
             if (partial.bloom) Object.assign(cfg.bloom, partial.bloom);
             if (partial.tiltShift) Object.assign(cfg.tiltShift, partial.tiltShift);

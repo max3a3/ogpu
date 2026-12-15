@@ -75,6 +75,8 @@ export interface PostChainOpts {
     dither?: { levels?: number; strength?: number; mix?: number };
     vignette?: { floor?: number };
     grain?: number;
+    /** Passes the game renders outside the chain (e.g. shadow heightfield); included in `passes`. */
+    extraPasses?: number;
 }
 
 export interface PostChain {
@@ -307,6 +309,53 @@ export declare function createLighting(
         shadowParams?: [number, number, number, number];
     },
 ): Lighting;
+
+export interface QualityStore<T> {
+    readonly tier: string;
+    readonly current: T;
+    isTier(v: string | null | undefined): boolean;
+    set(tier: string): boolean;
+}
+
+export declare function createQualityStore<T>(opts: {
+    tiers: Record<string, T>;
+    storageKey: string;
+    search?: string;
+    storage?: { getItem(k: string): string | null; setItem(k: string, v: string): void } | null;
+    defaultTier?: string;
+}): QualityStore<T>;
+
+export interface AppLifecycle<A> {
+    readonly current: A | null;
+    start(gpu: import('ogpu').GPU): Promise<A>;
+}
+
+export declare function createAppLifecycle<A>(
+    renderer: import('ogpu').Renderer,
+    opts: {
+        build(gpu: import('ogpu').GPU, restored: boolean): Promise<A>;
+        detach(app: A): void;
+        onError?(err: unknown): void;
+    },
+): AppLifecycle<A>;
+
+export declare function installDebugHook<T extends object>(
+    target: object,
+    opts: { step: (dt?: number, n?: number) => void } & T,
+): { freeze(on: boolean): void; readonly frozen: boolean; step: (dt?: number, n?: number) => void } & T;
+
+export declare function canvasTexture(
+    gpu: import('ogpu').GPU,
+    label: string,
+    size: number,
+    draw: (g: CanvasRenderingContext2D, S: number) => void,
+    opts?: { format?: string; generateMipmaps?: boolean; flipY?: boolean },
+): Promise<import('ogpu').Texture>;
+
+export declare function makeCanvas(
+    size: number,
+    draw: (g: CanvasRenderingContext2D, S: number) => void,
+): HTMLCanvasElement;
 
 export declare function createHeightfieldShadows(
     gpu: import('ogpu').GPU,

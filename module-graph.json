@@ -1,9 +1,9 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 210,
-    "edges": 383,
-    "modules": 144,
+    "nodes": 215,
+    "edges": 389,
+    "modules": 149,
     "shaders": 59,
     "external": 7
   },
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 39,
+      "inDegree": 40,
       "outDegree": 0
     },
     {
@@ -905,6 +905,36 @@
       "outDegree": 0
     },
     {
+      "id": "src/modules/gamelib/app/canvas-texture.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 1
+    },
+    {
+      "id": "src/modules/gamelib/app/debug-hook.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/app/events.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/app/lifecycle.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/app/quality.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
       "id": "src/modules/gamelib/app/rng.js",
       "type": "module",
       "inDegree": 1,
@@ -944,7 +974,7 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 16
+      "outDegree": 20
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -1046,7 +1076,7 @@
       "id": "src/modules/gamelib/sim.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "src/modules/GLTFLoader.js",
@@ -2409,6 +2439,10 @@
       "to": "pkg:ogpu"
     },
     {
+      "from": "src/modules/gamelib/app/canvas-texture.js",
+      "to": "pkg:ogpu"
+    },
+    {
       "from": "src/modules/gamelib/billboard/batch.js",
       "to": "pkg:ogpu"
     },
@@ -2423,6 +2457,22 @@
     {
       "from": "src/modules/gamelib/index.js",
       "to": "src/modules/gamelib/anim/parts.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/app/canvas-texture.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/app/debug-hook.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/app/lifecycle.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/app/quality.js"
     },
     {
       "from": "src/modules/gamelib/index.js",
@@ -2543,6 +2593,10 @@
     {
       "from": "src/modules/gamelib/sim.js",
       "to": "src/modules/gamelib/anim/pose.js"
+    },
+    {
+      "from": "src/modules/gamelib/sim.js",
+      "to": "src/modules/gamelib/app/events.js"
     },
     {
       "from": "src/modules/gamelib/sim.js",

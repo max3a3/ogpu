@@ -19,3 +19,7 @@ export { createHeightfieldShadows } from './lighting/shadow.js';
 export { plainVariant } from './lighting/variant.js';
 export { createMaterials, hexRgb, registerMeshMaterial } from './lighting/materials.js';
 export { createLighting } from './lighting/lights.js';
+export { createQualityStore } from './app/quality.js';
+export { createAppLifecycle } from './app/lifecycle.js';
+export { installDebugHook } from './app/debug-hook.js';
+export { canvasTexture, makeCanvas } from './app/canvas-texture.js';
