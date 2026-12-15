@@ -394,6 +394,7 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { bindOrbitInput } from './camera/orbit-input.js'
 - re-export { createHeightfieldShadows } from './lighting/shadow.js'
 - re-export { plainVariant } from './lighting/variant.js'
+- re-export { createMaterials, hexRgb, registerMeshMaterial } from './lighting/materials.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -405,6 +406,11 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 ### src/modules/gamelib/instancing/matrix.js
 - fn `instanceMatrix(out, offset, position, scale, euler = [0, 0, 0])`
 - fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
+
+### src/modules/gamelib/lighting/materials.js
+- fn `hexRgb(hex)`
+- fn `registerMeshMaterial(mesh, mat)`
+- fn `createMaterials(gpu, { shader, lights, white, sampler, shadow })`
 
 ### src/modules/gamelib/lighting/shadow.js
 - fn `createHeightfieldShadows(gpu, renderer, { size = 512, span = 32, top = 30, near = 1, far = 40 } = {})`

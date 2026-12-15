@@ -210,6 +210,49 @@ export interface HeightfieldShadows {
     render(scene: import('ogpu').Transform, casters: import('ogpu').Mesh[], lightPos: [number, number, number]): number;
 }
 
+export declare function hexRgb(hex: number): RgbTuple;
+
+export interface MaterialValues {
+    color: RgbTuple;
+    roughness: number;
+    metalness: number;
+    emissive: RgbTuple;
+    emissiveIntensity: number;
+    unlit: boolean;
+    opacity: number;
+    uvScale: number;
+}
+
+export interface Material {
+    uniforms: import('ogpu').UniformBuffer;
+    values: MaterialValues;
+    state: import('ogpu').MeshState;
+    mapView: GPUTextureView;
+    bindGroup(shader: import('ogpu').Shader): GPUBindGroup;
+}
+
+export interface MaterialFactoryCore {
+    make(values: Partial<MaterialValues>, opts?: { state?: import('ogpu').MeshState; map?: { createView(): GPUTextureView } }): Material;
+    clone(mat: Material): Material;
+    release(mat: Material): void;
+    readonly liveCount: number;
+    resetBindGroups(): void;
+    refreshSceneBindGroups(root: import('ogpu').Transform): void;
+}
+
+export declare function registerMeshMaterial(mesh: import('ogpu').Mesh, mat: Material): void;
+
+export declare function createMaterials(
+    gpu: import('ogpu').GPU,
+    opts: {
+        shader: import('ogpu').Shader;
+        lights: import('ogpu').UniformBuffer;
+        white: { createView(): GPUTextureView };
+        sampler: GPUSampler;
+        shadow: { view: GPUTextureView; sampler: GPUSampler };
+    },
+): MaterialFactoryCore;
+
 export declare function createHeightfieldShadows(
     gpu: import('ogpu').GPU,
     renderer: import('ogpu').Renderer,
