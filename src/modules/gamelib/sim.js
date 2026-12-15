@@ -1,0 +1,3 @@
+// DOM-free, GPU-free gamelib surface. Safe to import from node (tsx) and
+// from sim code. Nothing in here may touch document/window/WebGPU.
+export { mulberry32, mulberryStep } from './app/rng.js';

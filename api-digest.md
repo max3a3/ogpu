@@ -348,6 +348,16 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
   - createView()
   - destroy()
 
+### src/modules/gamelib/app/rng.js
+- fn `mulberryStep(a)`
+- fn `mulberry32(seed)`
+
+### src/modules/gamelib/index.js
+- const `GAMELIB_VERSION`
+
+### src/modules/gamelib/sim.js
+- re-export { mulberry32, mulberryStep } from './app/rng.js'
+
 ### src/modules/gsplat/GaussianSplat.js
 - **class GaussianSplat** extends Mesh
   - constructor(gpu, { data, code = defaultShaderCode, sortMethod = 'radix', sortMode = 'gpu', workgroupS…)
@@ -505,6 +515,11 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
   - constructor()
   - init()
   - cameraPath(vec, time, y)
+
+### examples/gamelib/GamelibExample.js
+- **class GamelibExample**
+  - constructor()
+  - init()
 
 ### examples/gltf/GLTF.js
 - **class GLTF**

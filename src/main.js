@@ -29,6 +29,7 @@ import { MSAA } from '@examples/msaa/MSAA';
 import { CubeMapExample } from '@examples/cubemap/CubeMap';
 import { MultiCanvas } from '@examples/multicanvas/MultiCanvas';
 import { MSDFTextExample } from '@examples/msdftext/MSDFTextExample';
+import { GamelibExample } from '@examples/gamelib/GamelibExample';
 import { Loader } from '@examples/Loader';
 //TODO: Post FX WebGPU way
 
@@ -64,6 +65,7 @@ const views = {
     msdftext: () => new MSDFTextExample(),
     hellowebgpu: () => new HelloWebGPU(),
     triangle: () => new Triangle(),
+    gamelib: () => new GamelibExample(),
 };
 
 if (views[view]) {
@@ -90,6 +92,7 @@ function renderLanding() {
         { section: 'Getting Started' },
         { view: 'hellowebgpu', label: 'Hello WebGPU', folder: 'hellowebgpu' },
         { view: 'triangle', label: 'Triangle Screen Shader', folder: 'triangle' },
+        { view: 'gamelib', label: 'Gamelib Module Proof', folder: 'gamelib' },
         { section: 'Geometry' },
         { view: 'primitives', label: 'Primitives', folder: 'primitives' },
         { view: 'instancing', label: 'Instancing', folder: 'instancing' },

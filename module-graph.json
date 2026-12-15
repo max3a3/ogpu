@@ -1,10 +1,10 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 180,
-    "edges": 341,
-    "modules": 122,
-    "shaders": 51,
+    "nodes": 186,
+    "edges": 346,
+    "modules": 126,
+    "shaders": 53,
     "external": 7
   },
   "hubs": [
@@ -138,6 +138,24 @@
     },
     {
       "id": "examples/frustumculling/FrustumCulling.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 3
+    },
+    {
+      "id": "examples/gamelib/box.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "examples/gamelib/fullscreen.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "examples/gamelib/GamelibExample.js",
       "type": "module",
       "inDegree": 1,
       "outDegree": 3
@@ -499,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 30,
+      "inDegree": 31,
       "outDegree": 0
     },
     {
@@ -758,7 +776,7 @@
       "id": "src/main.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 31
+      "outDegree": 32
     },
     {
       "id": "src/math/Color.js",
@@ -866,6 +884,24 @@
       "id": "src/modules/CubeMap.js",
       "type": "module",
       "inDegree": 1,
+      "outDegree": 1
+    },
+    {
+      "id": "src/modules/gamelib/app/rng.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/index.js",
+      "type": "module",
+      "inDegree": 0,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/sim.js",
+      "type": "module",
+      "inDegree": 0,
       "outDegree": 1
     },
     {
@@ -1190,6 +1226,18 @@
     },
     {
       "from": "examples/frustumculling/FrustumCulling.js",
+      "to": "pkg:ogpu"
+    },
+    {
+      "from": "examples/gamelib/GamelibExample.js",
+      "to": "examples/gamelib/box.wgsl"
+    },
+    {
+      "from": "examples/gamelib/GamelibExample.js",
+      "to": "examples/gamelib/fullscreen.wgsl"
+    },
+    {
+      "from": "examples/gamelib/GamelibExample.js",
       "to": "pkg:ogpu"
     },
     {
@@ -1966,6 +2014,10 @@
     },
     {
       "from": "src/main.js",
+      "to": "examples/gamelib/GamelibExample.js"
+    },
+    {
+      "from": "src/main.js",
       "to": "examples/gltf/GLTF.js"
     },
     {
@@ -2203,6 +2255,10 @@
     {
       "from": "src/modules/CubeMap.js",
       "to": "src/core/Texture.js"
+    },
+    {
+      "from": "src/modules/gamelib/sim.js",
+      "to": "src/modules/gamelib/app/rng.js"
     },
     {
       "from": "src/modules/GLTFLoader.js",
