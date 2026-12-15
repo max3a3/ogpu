@@ -354,6 +354,20 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 
 ### src/modules/gamelib/index.js
 - const `GAMELIB_VERSION`
+- re-export { instanceMatrix, makeInstanceMatrix } from './instancing/matrix.js'
+- re-export { createBatcher } from './instancing/batcher.js'
+- re-export { createDynamicInstances } from './instancing/dynamic.js'
+
+### src/modules/gamelib/instancing/batcher.js
+- fn `baseData(gpu, primitives, geoKey)`
+- fn `createBatcher(gpu, { primitives } = {})`
+
+### src/modules/gamelib/instancing/dynamic.js
+- fn `createDynamicInstances(gpu, geoKey, maxCount, { primitives } = {})`
+
+### src/modules/gamelib/instancing/matrix.js
+- fn `instanceMatrix(out, offset, position, scale, euler = [0, 0, 0])`
+- fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
 
 ### src/modules/gamelib/sim.js
 - re-export { mulberry32, mulberryStep } from './app/rng.js'

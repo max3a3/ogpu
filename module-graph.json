@@ -1,9 +1,9 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 186,
-    "edges": 346,
-    "modules": 126,
+    "nodes": 189,
+    "edges": 353,
+    "modules": 129,
     "shaders": 53,
     "external": 7
   },
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 31,
+      "inDegree": 33,
       "outDegree": 0
     },
     {
@@ -896,6 +896,24 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
+      "outDegree": 3
+    },
+    {
+      "id": "src/modules/gamelib/instancing/batcher.js",
+      "type": "module",
+      "inDegree": 2,
+      "outDegree": 2
+    },
+    {
+      "id": "src/modules/gamelib/instancing/dynamic.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 2
+    },
+    {
+      "id": "src/modules/gamelib/instancing/matrix.js",
+      "type": "module",
+      "inDegree": 2,
       "outDegree": 0
     },
     {
@@ -2255,6 +2273,34 @@
     {
       "from": "src/modules/CubeMap.js",
       "to": "src/core/Texture.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/instancing/batcher.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/instancing/dynamic.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/instancing/matrix.js"
+    },
+    {
+      "from": "src/modules/gamelib/instancing/batcher.js",
+      "to": "pkg:ogpu"
+    },
+    {
+      "from": "src/modules/gamelib/instancing/batcher.js",
+      "to": "src/modules/gamelib/instancing/matrix.js"
+    },
+    {
+      "from": "src/modules/gamelib/instancing/dynamic.js",
+      "to": "pkg:ogpu"
+    },
+    {
+      "from": "src/modules/gamelib/instancing/dynamic.js",
+      "to": "src/modules/gamelib/instancing/batcher.js"
     },
     {
       "from": "src/modules/gamelib/sim.js",

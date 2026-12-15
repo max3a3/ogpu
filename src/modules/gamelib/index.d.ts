@@ -1,1 +1,50 @@
+import type { Geometry, GPU, Mesh, MeshState, Shader, Transform } from 'ogpu';
+
 export declare const GAMELIB_VERSION: number;
+
+export type Vec3Tuple = [number, number, number];
+export type RgbaTuple = [number, number, number, number];
+
+export declare function instanceMatrix(
+    out: Float32Array, offset: number,
+    position: Vec3Tuple, scale: Vec3Tuple, euler?: Vec3Tuple,
+): void;
+export declare function makeInstanceMatrix(
+    position: Vec3Tuple, scale: Vec3Tuple, euler?: Vec3Tuple,
+): Float32Array;
+
+export type PrimitiveCtor = new (gpu: GPU, opts?: Record<string, unknown>) => Geometry;
+export type PrimitiveEntry = PrimitiveCtor | [PrimitiveCtor, Record<string, unknown>?];
+export type PrimitiveTable = Record<string, PrimitiveEntry>;
+
+export interface ResolvedMaterial {
+    state: MeshState;
+    bindGroup: GPUBindGroup;
+    material?: unknown;
+}
+
+export interface Batcher {
+    addInst(geoKey: string, matKey: string, chunk: string, position: Vec3Tuple, scale: Vec3Tuple, euler: Vec3Tuple, tint?: RgbaTuple): void;
+    realize(
+        parent: Transform,
+        opts: {
+            shader: Shader;
+            resolve: (matKey: string) => ResolvedMaterial;
+            onMesh?: (mesh: Mesh, resolved: ResolvedMaterial) => void;
+        },
+    ): Mesh[];
+    readonly count: number;
+}
+
+export declare function createBatcher(gpu: GPU, opts: { primitives: PrimitiveTable }): Batcher;
+
+export interface DynamicInstances {
+    geometry: Geometry;
+    write(packed: Float32Array, count: number): void;
+    setCount(count: number): void;
+    readonly maxCount: number;
+}
+
+export declare function createDynamicInstances(
+    gpu: GPU, geoKey: string, maxCount: number, opts: { primitives: PrimitiveTable },
+): DynamicInstances;
