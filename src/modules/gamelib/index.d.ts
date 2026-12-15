@@ -168,6 +168,37 @@ export declare function createFlash(
     materials: { uniforms: import('ogpu').UniformBuffer }[],
 ): FlashController;
 
+export interface PixelCamera {
+    renderTarget: [number, number, number];
+    subTexel: [number, number];
+    readonly direction: readonly number[];
+    readonly yaw: number;
+    readonly quadrant: number;
+    sign(): [number, number];
+    orbitBy(delta: number): void;
+    orbitReset(): void;
+    setYaw(v: number): void;
+    getYaw(): number;
+    place(point: [number, number, number]): void;
+    snap(x: number, z: number): void;
+    update(dt: number, opts: { target: readonly [number, number]; shake?: number; lowRes: readonly [number, number]; aspect: number }): { subTexel: [number, number]; renderTarget: [number, number, number] };
+    focus(point: readonly [number, number, number]): { depth: number; y: number };
+}
+
+export declare function createPixelCamera(
+    camera: import('ogpu').Camera,
+    opts?: {
+        forward?: readonly [number, number, number];
+        distance?: number;
+        zoom?: number;
+        follow?: number;
+        height?: number;
+        rand?: () => number;
+    },
+): PixelCamera;
+
+export declare function bindOrbitInput(view: PixelCamera, canvas: HTMLCanvasElement, win: Window): () => void;
+
 export declare function drawBar(
     bb: Billboards,
     pos: Vec3Tuple,

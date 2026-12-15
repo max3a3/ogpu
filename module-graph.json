@@ -1,9 +1,9 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 202,
-    "edges": 370,
-    "modules": 138,
+    "nodes": 204,
+    "edges": 372,
+    "modules": 140,
     "shaders": 57,
     "external": 7
   },
@@ -929,10 +929,22 @@
       "outDegree": 0
     },
     {
+      "id": "src/modules/gamelib/camera/orbit-input.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/camera/pixel-camera.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 10
+      "outDegree": 12
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -2383,6 +2395,14 @@
     {
       "from": "src/modules/gamelib/index.js",
       "to": "src/modules/gamelib/billboard/batch.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/camera/orbit-input.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/camera/pixel-camera.js"
     },
     {
       "from": "src/modules/gamelib/index.js",

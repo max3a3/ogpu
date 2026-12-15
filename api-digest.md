@@ -372,6 +372,12 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 ### src/modules/gamelib/billboard/batch.js
 - fn `createBillboards(gpu, parent, { texture, sampler, maxAdditive = MAX_GLOW_DEFAULT, maxAlpha = MAX_ALPHA_DEF…)`
 
+### src/modules/gamelib/camera/orbit-input.js
+- fn `bindOrbitInput(view, canvas, win)`
+
+### src/modules/gamelib/camera/pixel-camera.js
+- fn `createPixelCamera(camera, { forward = [-1, -1, -1], distance = 36, zoom = 8.4, follow = 4.8, height = 0.55,…)`
+
 ### src/modules/gamelib/index.js
 - const `GAMELIB_VERSION`
 - re-export { instanceMatrix, makeInstanceMatrix } from './instancing/matrix.js'
@@ -384,6 +390,8 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { createDriftField, dustPosition, mistPosition } from './particles/ambient.js'
 - re-export { createPartKit } from './anim/parts.js'
 - re-export { createFlash } from './anim/flash.js'
+- re-export { createPixelCamera } from './camera/pixel-camera.js'
+- re-export { bindOrbitInput } from './camera/orbit-input.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
