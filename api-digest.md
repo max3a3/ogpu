@@ -366,6 +366,8 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { createPostChain } from './post/chain.js'
 - re-export { createBillboards } from './billboard/batch.js'
 - re-export { drawBar } from './billboard/bar.js'
+- re-export { drawAsBillboards, drawAsInstances } from './particles/render.js'
+- re-export { createDriftField, dustPosition, mistPosition } from './particles/ambient.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -378,11 +380,26 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - fn `instanceMatrix(out, offset, position, scale, euler = [0, 0, 0])`
 - fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
 
+### src/modules/gamelib/particles/ambient.js
+- fn `createDriftField({ count, rand, sizeRange = null, radiusRange = [3, 9] })`
+- fn `dustPosition(dot, tx, tz, t)`
+- fn `mistPosition(dot, tx, tz, t)`
+
+### src/modules/gamelib/particles/pool.js
+- fn `createPool({ capacity, onFull = 'drop-oldest', rand, make })`
+- fn `dragIntegrator(dragRate)`
+- fn `ballistic({ gravity = 14.5, floorY = 0.08, bounce = -0.36, drag = 0.65, shrinkWindow = 1.2, shrinkR…)`
+
+### src/modules/gamelib/particles/render.js
+- fn `drawAsBillboards(bb, particles, map)`
+- fn `drawAsInstances(dyn, particles, writeMatrix)`
+
 ### src/modules/gamelib/post/chain.js
 - fn `createPostChain(renderer, gpu, opts = {})`
 
 ### src/modules/gamelib/sim.js
 - re-export { mulberry32, mulberryStep } from './app/rng.js'
+- re-export { createPool, dragIntegrator, ballistic } from './particles/pool.js'
 
 ### src/modules/gsplat/GaussianSplat.js
 - **class GaussianSplat** extends Mesh

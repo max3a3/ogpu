@@ -1,9 +1,9 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 196,
-    "edges": 363,
-    "modules": 132,
+    "nodes": 199,
+    "edges": 366,
+    "modules": 135,
     "shaders": 57,
     "external": 7
   },
@@ -914,7 +914,7 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 6
+      "outDegree": 8
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -932,6 +932,24 @@
       "id": "src/modules/gamelib/instancing/matrix.js",
       "type": "module",
       "inDegree": 2,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/particles/ambient.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/particles/pool.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/particles/render.js",
+      "type": "module",
+      "inDegree": 1,
       "outDegree": 0
     },
     {
@@ -962,7 +980,7 @@
       "id": "src/modules/gamelib/sim.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 1
+      "outDegree": 2
     },
     {
       "id": "src/modules/GLTFLoader.js",
@@ -2350,6 +2368,14 @@
     },
     {
       "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/particles/ambient.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/particles/render.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
       "to": "src/modules/gamelib/post/chain.js"
     },
     {
@@ -2387,6 +2413,10 @@
     {
       "from": "src/modules/gamelib/sim.js",
       "to": "src/modules/gamelib/app/rng.js"
+    },
+    {
+      "from": "src/modules/gamelib/sim.js",
+      "to": "src/modules/gamelib/particles/pool.js"
     },
     {
       "from": "src/modules/GLTFLoader.js",

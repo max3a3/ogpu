@@ -107,6 +107,30 @@ export declare function createBillboards(
     opts: { texture: GPUTextureView; sampler: GPUSampler; maxAdditive?: number; maxAlpha?: number },
 ): Billboards;
 
+export interface DriftDot { seed: number; rad: number; size: number }
+
+export declare function createDriftField(opts: {
+    count: number;
+    rand: () => number;
+    sizeRange?: [number, number] | null;
+    radiusRange?: [number, number];
+}): { dots: DriftDot[] };
+
+export declare function dustPosition(dot: DriftDot, tx: number, tz: number, t: number): Vec3Tuple;
+export declare function mistPosition(dot: DriftDot, tx: number, tz: number, t: number): Vec3Tuple;
+
+export declare function drawAsBillboards(
+    bb: Billboards,
+    particles: unknown[],
+    map: (p: any) => { pos: Vec3Tuple; size: [number, number]; color: RgbTuple; alpha: number; solid?: boolean; fraction?: number } | null,
+): number;
+
+export declare function drawAsInstances(
+    dyn: DynamicInstances,
+    particles: unknown[],
+    writeMatrix: (p: any, buf: Float32Array, i: number) => boolean,
+): number;
+
 export declare function drawBar(
     bb: Billboards,
     pos: Vec3Tuple,

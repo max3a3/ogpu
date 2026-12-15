@@ -9,3 +9,5 @@ export { createDynamicInstances } from './instancing/dynamic.js';
 export { createPostChain } from './post/chain.js';
 export { createBillboards } from './billboard/batch.js';
 export { drawBar } from './billboard/bar.js';
+export { drawAsBillboards, drawAsInstances } from './particles/render.js';
+export { createDriftField, dustPosition, mistPosition } from './particles/ambient.js';
