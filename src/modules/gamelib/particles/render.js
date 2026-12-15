@@ -16,7 +16,7 @@ export function drawAsBillboards(bb, particles, map) {
 
 /** writeMatrix(p, buf, i) writes 20 floats at i*20 and returns true to include. */
 export function drawAsInstances(dyn, particles, writeMatrix) {
-    const buf = new Float32Array(dyn.maxCount * 20);
+    const buf = dyn.data;
     let count = 0;
     for (const p of particles) {
         if (count >= dyn.maxCount) break;

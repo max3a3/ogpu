@@ -23,6 +23,8 @@ export function createDynamicInstances(gpu, geoKey, maxCount, { primitives } = {
     return {
         geometry,
         maxCount,
+        /** CPU staging for callers that fill and write() every frame. */
+        data: new Float32Array(maxCount * 20),
         write(packed, count) {
             const n = Math.min(count, maxCount);
             gpu.device.queue.writeBuffer(buffer, 0, packed.buffer, packed.byteOffset, n * 80);
