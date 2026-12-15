@@ -1,4 +1,4 @@
-# src/modules/gamelib — reusable game systems (extracted from ogpu-dungeon)
+# src/modules/gamelib — reusable game systems (extracted from a game)
 
 Signatures live in repo-root `api-digest.md`. This file is gotchas only.
 
@@ -7,7 +7,7 @@ Signatures live in repo-root `api-digest.md`. This file is gotchas only.
 - Two entry points: `index.js` (GPU/DOM/`?raw` allowed) and `sim.js`
   (DOM-free, GPU-free, node-importable). Nothing GPU/DOM may leak into
   the `sim.js` transitive surface — `scripts/golden/boundary.sh` in the
-  dungeon repo enforces it.
+  consuming game repo enforces it.
 - `gamelib` never imports from a consuming game. Dependencies point one
   way: `@core`, `@math`, `@utils`, `@modules`, and gamelib itself.
 - Randomness is injected (callers pass `rand`). Never `Math.random()`,
@@ -24,6 +24,13 @@ Signatures live in repo-root `api-digest.md`. This file is gotchas only.
 
 - Depth linearisation in the post chain assumes an **orthographic**
   camera. Perspective support is out of scope.
+- Deferred destruction is load-bearing: destroying UniformBuffers
+  (flash `dispose`) or shadow targets (`resize`) immediately errors
+  while a queued submit references them; both defer by 250 ms.
+- The lights struct's slot counts are fixed by `lit.wgsl`'s flat fields
+  (key + warm0..5 + cold0..1); `createLighting` slots must match.
+- Pixel-camera shake randomness is injected (`rand`); pass
+  `Math.random` only for visual shake, never from sim code.
 - `anim/pose.js` is procedural animation (pure functions of phase/time).
   It is not `@modules/Animation`, which plays baked keyframe clips. Use
   pose functions for characters built from primitives; use Animation for

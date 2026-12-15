@@ -1,5 +1,5 @@
 // validate-prepend: ../../../core/engine.wgsl
-// Instanced camera-facing quads (Stage 6): hero halo, flame glows, dust,
+// Instanced camera-facing quads: actor halo, flame glows, dust,
 // mist, health bars, embers. Instance data (12 floats):
 //   iPos  = world xyz, sizeX
 //   iData = sizeY, color.rgb

@@ -1,6 +1,6 @@
 // Ambient drift field (GPU side draws it; positions are pure maths).
 // Creation draw order per dot is size, seed, radius — preserved from the
-// dungeon's seededRand(99) sequence so motes land where they always did.
+// game's seeded texture sequence so motes land where they always did.
 
 export function createDriftField({ count, rand, sizeRange = null, radiusRange = [3, 9] }) {
     if (typeof rand !== 'function') throw new Error('createDriftField: rand function is required');

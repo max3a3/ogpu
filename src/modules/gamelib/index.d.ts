@@ -266,8 +266,8 @@ export interface LightingValues {
     hemiIntensity: number;
     fogColor: RgbTuple;
     fogDensity: number;
-    heroPos: [number, number, number, number];
-    heroColor: [number, number, number, number];
+    keyPos: [number, number, number, number];
+    keyColor: [number, number, number, number];
     warm: LightSlot[];
     cold: LightSlot[];
     shadowParams: [number, number, number, number];
@@ -289,7 +289,7 @@ export interface Lighting {
     shader: import('ogpu').Shader;
     /** Instanced lit shader variant. */
     shaderInstanced: import('ogpu').Shader;
-    setHero(pos: [number, number, number, number], color: [number, number, number, number]): void;
+    setKey(pos: [number, number, number, number], color: [number, number, number, number]): void;
     select(
         pool: 'warm' | 'cold',
         sources: LightingSource[],
@@ -305,7 +305,7 @@ export declare function createLighting(
         slots?: { warm?: number; cold?: number };
         hemisphere?: { sky: RgbTuple; ground: RgbTuple; intensity: number };
         fog?: { color: RgbTuple; density: number };
-        hero?: { pos: [number, number, number, number]; color: [number, number, number, number] };
+        key?: { pos: [number, number, number, number]; color: [number, number, number, number] };
         shadowParams?: [number, number, number, number];
     },
 ): Lighting;

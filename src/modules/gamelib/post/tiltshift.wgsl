@@ -51,8 +51,8 @@ fn getCoC(glUv: vec2f) -> f32 {
     let bandBlur = smoothstep(uniforms.uBand.x, uniforms.uBand.y, yDist);
     let depthBlur = smoothstep(0.032, 0.21, depthDiff);
     var coc = clamp(bandBlur * 0.72 + depthBlur * 0.36 + bandBlur * depthBlur * 0.34, 0.0, 1.0);
-    let heroClear = 1.0 - smoothstep(0.085, 0.16, yDist);
-    coc *= mix(1.0, smoothstep(0.055, 0.18, depthDiff), heroClear);
+    let focusClear = 1.0 - smoothstep(0.085, 0.16, yDist);
+    coc *= mix(1.0, smoothstep(0.055, 0.18, depthDiff), focusClear);
     return pow(clamp(coc, 0.0, 1.0), 1.10);
 }
 

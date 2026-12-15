@@ -5,6 +5,17 @@ Signatures live in repo-root `api-digest.md`. This file is gotchas only.
 
 ---
 
+## gamelib/
+
+Reusable game systems extracted from a dungeon crawler (`index.js` GPU
+surface, `sim.js` DOM/GPU-free surface): instancing, post chain,
+billboards + health bars, particle pools/integrators, primitive part
+kit + procedural poses + flash, pixel camera + orbit input, lit
+materials/lighting/heightfield shadows, app shell (quality store,
+device-loss lifecycle, debug hook, event queue, canvas textures). See
+`gamelib/CLAUDE.md` for its footguns. Second consumer:
+`examples/gamelib/` (`?src=gamelib`).
+
 ## Orbit.js
 
 Straight port of three.js OrbitControls. No engine-specific gotchas.

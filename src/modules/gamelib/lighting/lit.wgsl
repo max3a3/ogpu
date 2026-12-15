@@ -15,7 +15,7 @@ struct Uniforms {
     uvScale: f32,
 }
 
-// Flat light fields (1 hero + 6 warm + 2 cold, pos.xyz+range / color.rgb+intensity)
+// Flat light fields (1 key + 6 warm + 2 cold, pos.xyz+range / color.rgb+intensity)
 // instead of arrays: no StructView array-format surprises.
 struct Lights {
     hemiSky: vec3f,
@@ -24,8 +24,8 @@ struct Lights {
     fogDensity: f32,
     fogColor: vec3f,
     _pad0: f32,
-    heroPos: vec4f,
-    heroColor: vec4f,
+    keyPos: vec4f,
+    keyColor: vec4f,
     warm0Pos: vec4f,
     warm0Color: vec4f,
     warm1Pos: vec4f,
@@ -132,15 +132,15 @@ fn shadeLight(worldPos: vec3f, posRange: vec4f, colInt: vec4f, albedo: vec3f, n:
 
 // Top-down heightfield (Stage 7): caster top height at a world XZ column.
 fn shadowHeightAt(xz: vec2f) -> f32 {
-    let uv = (xz - lights.heroPos.xz) / lights.shadowParams.x + 0.5;
+    let uv = (xz - lights.keyPos.xz) / lights.shadowParams.x + 0.5;
     if (uv.x < 0.001 || uv.x > 0.999 || uv.y < 0.001 || uv.y > 0.999) { return -1000.0; }
     let d = textureSampleLevel(tShadowMap, shadowSampler, uv, 0.0).r;
     return lights.shadowParams.y - d * lights.shadowParams.w;
 }
 
-// One ray fragment->(hero light + lateral offset) through the heightfield; 1 = lit, 0 = occluded.
-fn heroShadowRay(pos: vec3f, lightOffset: vec2f) -> f32 {
-    let toL = vec3f(lights.heroPos.x + lightOffset.x - pos.x, lights.heroPos.y - pos.y, lights.heroPos.z + lightOffset.y - pos.z);
+// One ray fragment->(key light + lateral offset) through the heightfield; 1 = lit, 0 = occluded.
+fn keyShadowRay(pos: vec3f, lightOffset: vec2f) -> f32 {
+    let toL = vec3f(lights.keyPos.x + lightOffset.x - pos.x, lights.keyPos.y - pos.y, lights.keyPos.z + lightOffset.y - pos.z);
     let distXZ = length(toL.xz);
     if (distXZ < 0.001) { return 1.0; }
     let dir = toL.xz / distXZ;
@@ -149,7 +149,7 @@ fn heroShadowRay(pos: vec3f, lightOffset: vec2f) -> f32 {
     for (var i = 1; i <= 28; i++) {
         let f = min(f32(i) / steps, 1.0);
         let xz = pos.xz + dir * (distXZ * f);
-        let rayY = mix(pos.y, lights.heroPos.y, f);
+        let rayY = mix(pos.y, lights.keyPos.y, f);
         if (shadowHeightAt(xz) > rayY + 0.06) { return 0.0; }
         if (f >= 1.0) { break; }
     }
@@ -157,13 +157,13 @@ fn heroShadowRay(pos: vec3f, lightOffset: vec2f) -> f32 {
 }
 
 // Three uses a soft (PCF) point-light shadow; three rays to a light spread ±0.22 laterally give a comparable penumbra.
-fn heroShadowFactor(worldPos: vec3f, n: vec3f) -> f32 {
+fn keyShadowFactor(worldPos: vec3f, n: vec3f) -> f32 {
     let pos = worldPos + n * 0.05;
-    let d = lights.heroPos.xz - pos.xz;
+    let d = lights.keyPos.xz - pos.xz;
     let l = length(d);
     if (l < 0.001) { return 1.0; }
     let perp = vec2f(-d.y, d.x) / l * 0.22;
-    return (heroShadowRay(pos, vec2f(0.0)) + heroShadowRay(pos, perp) + heroShadowRay(pos, -perp)) / 3.0;
+    return (keyShadowRay(pos, vec2f(0.0)) + keyShadowRay(pos, perp) + keyShadowRay(pos, -perp)) / 3.0;
 }
 
 @fragment
@@ -181,7 +181,7 @@ fn fs(in: VertexOutput) -> @location(0) vec4f {
 
     // Three: hemisphere irradiance also goes through BRDF_Lambert (/PI).
     var col = albedo * (1.0 - metalness) * mix(lights.hemiGround, lights.hemiSky, n.y * 0.5 + 0.5) * lights.hemiIntensity / PI;
-    col += shadeLight(in.worldPos, lights.heroPos, lights.heroColor, albedo, n, viewDir, roughness, metalness) * heroShadowFactor(in.worldPos, n);
+    col += shadeLight(in.worldPos, lights.keyPos, lights.keyColor, albedo, n, viewDir, roughness, metalness) * keyShadowFactor(in.worldPos, n);
     col += shadeLight(in.worldPos, lights.warm0Pos, lights.warm0Color, albedo, n, viewDir, roughness, metalness);
     col += shadeLight(in.worldPos, lights.warm1Pos, lights.warm1Color, albedo, n, viewDir, roughness, metalness);
     col += shadeLight(in.worldPos, lights.warm2Pos, lights.warm2Color, albedo, n, viewDir, roughness, metalness);

@@ -1,7 +1,7 @@
 // Orthographic follow camera with texel snap (no shimmer at low
 // resolution), yaw orbit about Y, and tilt-shift focus output.
 //
-// Math-identical to the dungeon's original camera: `forward` is the
+// Math-identical to the original camera this was extracted from: `forward` is the
 // unnormalised view direction (target - camera); the right vector starts
 // as normalize(cross(forward, up)) and rotates with yaw. Shake randomness
 // is injected (`rand`); gamelib never calls Math.random itself.

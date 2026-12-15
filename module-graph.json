@@ -1,10 +1,10 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 215,
-    "edges": 389,
+    "nodes": 213,
+    "edges": 388,
     "modules": 149,
-    "shaders": 59,
+    "shaders": 57,
     "external": 7
   },
   "hubs": [
@@ -143,22 +143,10 @@
       "outDegree": 3
     },
     {
-      "id": "examples/gamelib/box.wgsl",
-      "type": "shader",
-      "inDegree": 1,
-      "outDegree": 0
-    },
-    {
-      "id": "examples/gamelib/fullscreen.wgsl",
-      "type": "shader",
-      "inDegree": 1,
-      "outDegree": 0
-    },
-    {
       "id": "examples/gamelib/GamelibExample.js",
       "type": "module",
       "inDegree": 1,
-      "outDegree": 4
+      "outDegree": 3
     },
     {
       "id": "examples/gltf/GLTF.js",
@@ -949,7 +937,7 @@
     {
       "id": "src/modules/gamelib/billboard/batch.js",
       "type": "module",
-      "inDegree": 2,
+      "inDegree": 1,
       "outDegree": 2
     },
     {
@@ -973,7 +961,7 @@
     {
       "id": "src/modules/gamelib/index.js",
       "type": "module",
-      "inDegree": 0,
+      "inDegree": 1,
       "outDegree": 20
     },
     {
@@ -1075,7 +1063,7 @@
     {
       "id": "src/modules/gamelib/sim.js",
       "type": "module",
-      "inDegree": 0,
+      "inDegree": 1,
       "outDegree": 4
     },
     {
@@ -1404,19 +1392,15 @@
     },
     {
       "from": "examples/gamelib/GamelibExample.js",
-      "to": "examples/gamelib/box.wgsl"
-    },
-    {
-      "from": "examples/gamelib/GamelibExample.js",
-      "to": "examples/gamelib/fullscreen.wgsl"
-    },
-    {
-      "from": "examples/gamelib/GamelibExample.js",
       "to": "pkg:ogpu"
     },
     {
       "from": "examples/gamelib/GamelibExample.js",
-      "to": "src/modules/gamelib/billboard/batch.js"
+      "to": "src/modules/gamelib/index.js"
+    },
+    {
+      "from": "examples/gamelib/GamelibExample.js",
+      "to": "src/modules/gamelib/sim.js"
     },
     {
       "from": "examples/gltf/GLTF.js",

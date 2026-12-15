@@ -2,7 +2,7 @@
 // selection with distance fade, and the per-frame upload. Flicker, pulse
 // and per-channel colour multipliers are the game's: it passes final
 // colour/intensity per source. Struct layout must match lit.wgsl `Lights`
-// (flat fields: hemi, fog, hero, warm0..5, cold0..1, shadowParams).
+// (flat fields: hemi, fog, key, warm0..5, cold0..1, shadowParams).
 import { Shader, UniformBuffer } from 'ogpu';
 import litSource from './lit.wgsl?raw';
 import { plainVariant } from './variant.js';
@@ -20,7 +20,7 @@ export function createLighting(gpu, {
     slots = { warm: 6, cold: 2 },
     hemisphere = { sky: [0.2, 0.3, 0.45], ground: [0.14, 0.1, 0.07], intensity: 0.7 },
     fog = { color: [0.02, 0.03, 0.05], density: 0.0045 },
-    hero = { pos: [0, 1.8, 0, 22], color: [1, 0.5, 0.2, 4.6] },
+    key = { pos: [0, 1.8, 0, 22], color: [1, 0.5, 0.2, 4.6] },
     shadowParams = [32, 30, 1, 40],
 } = {}) {
     const shader = new Shader(gpu, { label: 'lit', code: plainVariant(litSource, PLAIN_BODY, 'lit') });
@@ -36,7 +36,7 @@ export function createLighting(gpu, {
     const values = {
         hemiSky: hemisphere.sky, hemiGround: hemisphere.ground, hemiIntensity: hemisphere.intensity,
         fogColor: fog.color, fogDensity: fog.density,
-        heroPos: [...hero.pos], heroColor: [...hero.color],
+        keyPos: [...key.pos], keyColor: [...key.color],
         warm: pools.warm, cold: pools.cold,
         shadowParams: [...shadowParams],
     };
@@ -46,7 +46,7 @@ export function createLighting(gpu, {
             hemiSky: values.hemiSky, hemiIntensity: values.hemiIntensity,
             hemiGround: values.hemiGround, fogDensity: values.fogDensity,
             fogColor: values.fogColor, _pad0: 0,
-            heroPos: values.heroPos, heroColor: values.heroColor, shadowParams: values.shadowParams,
+            keyPos: values.keyPos, keyColor: values.keyColor, shadowParams: values.shadowParams,
         };
         values.warm.forEach((l, i) => { rec[`warm${i}Pos`] = l.pos; rec[`warm${i}Color`] = l.color; });
         values.cold.forEach((l, i) => { rec[`cold${i}Pos`] = l.pos; rec[`cold${i}Color`] = l.color; });
@@ -56,9 +56,9 @@ export function createLighting(gpu, {
 
     return {
         buffer, values, shader, shaderInstanced,
-        setHero(pos, color) {
-            values.heroPos = pos;
-            values.heroColor = color;
+        setKey(pos, color) {
+            values.keyPos = pos;
+            values.keyColor = color;
         },
         /**
          * Assign the nearest sources to a pool's slots with distance fade.
