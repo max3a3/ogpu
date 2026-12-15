@@ -1,9 +1,9 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 208,
-    "edges": 379,
-    "modules": 143,
+    "nodes": 209,
+    "edges": 381,
+    "modules": 144,
     "shaders": 58,
     "external": 7
   },
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 38,
+      "inDegree": 39,
       "outDegree": 0
     },
     {
@@ -944,7 +944,7 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 15
+      "outDegree": 16
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -963,6 +963,12 @@
       "type": "module",
       "inDegree": 2,
       "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/lighting/lights.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 1
     },
     {
       "id": "src/modules/gamelib/lighting/materials.js",
@@ -2442,6 +2448,10 @@
     },
     {
       "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/lighting/lights.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
       "to": "src/modules/gamelib/lighting/materials.js"
     },
     {
@@ -2479,6 +2489,10 @@
     {
       "from": "src/modules/gamelib/instancing/dynamic.js",
       "to": "src/modules/gamelib/instancing/batcher.js"
+    },
+    {
+      "from": "src/modules/gamelib/lighting/lights.js",
+      "to": "pkg:ogpu"
     },
     {
       "from": "src/modules/gamelib/lighting/materials.js",

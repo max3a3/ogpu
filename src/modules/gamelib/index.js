@@ -18,3 +18,4 @@ export { bindOrbitInput } from './camera/orbit-input.js';
 export { createHeightfieldShadows } from './lighting/shadow.js';
 export { plainVariant } from './lighting/variant.js';
 export { createMaterials, hexRgb, registerMeshMaterial } from './lighting/materials.js';
+export { createLighting } from './lighting/lights.js';

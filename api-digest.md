@@ -395,6 +395,7 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { createHeightfieldShadows } from './lighting/shadow.js'
 - re-export { plainVariant } from './lighting/variant.js'
 - re-export { createMaterials, hexRgb, registerMeshMaterial } from './lighting/materials.js'
+- re-export { createLighting } from './lighting/lights.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -406,6 +407,9 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 ### src/modules/gamelib/instancing/matrix.js
 - fn `instanceMatrix(out, offset, position, scale, euler = [0, 0, 0])`
 - fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
+
+### src/modules/gamelib/lighting/lights.js
+- fn `createLighting(gpu, { shader, slots = { warm: 6, cold: 2 }, hemisphere = { sky: [0.2, 0.3, 0.45], ground…)`
 
 ### src/modules/gamelib/lighting/materials.js
 - fn `hexRgb(hex)`

@@ -253,6 +253,58 @@ export declare function createMaterials(
     },
 ): MaterialFactoryCore;
 
+export interface LightSlot {
+    pos: [number, number, number, number];
+    color: [number, number, number, number];
+}
+
+export interface LightingValues {
+    hemiSky: RgbTuple;
+    hemiGround: RgbTuple;
+    hemiIntensity: number;
+    fogColor: RgbTuple;
+    fogDensity: number;
+    heroPos: [number, number, number, number];
+    heroColor: [number, number, number, number];
+    warm: LightSlot[];
+    cold: LightSlot[];
+    shadowParams: [number, number, number, number];
+}
+
+export interface LightingSource {
+    x: number;
+    y: number;
+    z: number;
+    range: number;
+    color: RgbTuple;
+    intensity: number;
+}
+
+export interface Lighting {
+    buffer: import('ogpu').UniformBuffer;
+    values: LightingValues;
+    setHero(pos: [number, number, number, number], color: [number, number, number, number]): void;
+    select(
+        pool: 'warm' | 'cold',
+        sources: LightingSource[],
+        center: readonly [number, number],
+        opts?: { fadeStart?: number; fadeLength?: number; maxDistSq?: number; maxSlots?: number },
+    ): void;
+    upload(): void;
+}
+
+export declare function createLighting(
+    gpu: import('ogpu').GPU,
+    opts: {
+        shader: import('ogpu').Shader;
+        slots?: { warm?: number; cold?: number };
+        hemisphere?: { sky: RgbTuple; ground: RgbTuple; intensity: number };
+        fog?: { color: RgbTuple; density: number };
+        hero?: { pos: [number, number, number, number]; color: [number, number, number, number] };
+        shadowParams?: [number, number, number, number];
+    },
+): Lighting;
+
 export declare function createHeightfieldShadows(
     gpu: import('ogpu').GPU,
     renderer: import('ogpu').Renderer,
