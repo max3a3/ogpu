@@ -357,6 +357,7 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { instanceMatrix, makeInstanceMatrix } from './instancing/matrix.js'
 - re-export { createBatcher } from './instancing/batcher.js'
 - re-export { createDynamicInstances } from './instancing/dynamic.js'
+- re-export { createPostChain } from './post/chain.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -368,6 +369,9 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 ### src/modules/gamelib/instancing/matrix.js
 - fn `instanceMatrix(out, offset, position, scale, euler = [0, 0, 0])`
 - fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
+
+### src/modules/gamelib/post/chain.js
+- fn `createPostChain(renderer, gpu, opts = {})`
 
 ### src/modules/gamelib/sim.js
 - re-export { mulberry32, mulberryStep } from './app/rng.js'

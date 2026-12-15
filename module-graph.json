@@ -1,10 +1,10 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 189,
-    "edges": 353,
-    "modules": 129,
-    "shaders": 53,
+    "nodes": 193,
+    "edges": 358,
+    "modules": 130,
+    "shaders": 56,
     "external": 7
   },
   "hubs": [
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 33,
+      "inDegree": 34,
       "outDegree": 0
     },
     {
@@ -896,7 +896,7 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -914,6 +914,30 @@
       "id": "src/modules/gamelib/instancing/matrix.js",
       "type": "module",
       "inDegree": 2,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/post/bloom.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/post/chain.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 4
+    },
+    {
+      "id": "src/modules/gamelib/post/final.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/post/tiltshift.wgsl",
+      "type": "shader",
+      "inDegree": 1,
       "outDegree": 0
     },
     {
@@ -2287,6 +2311,10 @@
       "to": "src/modules/gamelib/instancing/matrix.js"
     },
     {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/post/chain.js"
+    },
+    {
       "from": "src/modules/gamelib/instancing/batcher.js",
       "to": "pkg:ogpu"
     },
@@ -2301,6 +2329,22 @@
     {
       "from": "src/modules/gamelib/instancing/dynamic.js",
       "to": "src/modules/gamelib/instancing/batcher.js"
+    },
+    {
+      "from": "src/modules/gamelib/post/chain.js",
+      "to": "pkg:ogpu"
+    },
+    {
+      "from": "src/modules/gamelib/post/chain.js",
+      "to": "src/modules/gamelib/post/bloom.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/post/chain.js",
+      "to": "src/modules/gamelib/post/final.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/post/chain.js",
+      "to": "src/modules/gamelib/post/tiltshift.wgsl"
     },
     {
       "from": "src/modules/gamelib/sim.js",

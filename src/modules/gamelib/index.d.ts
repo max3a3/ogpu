@@ -1,4 +1,4 @@
-import type { Geometry, GPU, Mesh, MeshState, Shader, Transform } from 'ogpu';
+import type { Geometry, GPU, Mesh, MeshState, RenderTarget, Renderer, Shader, Transform } from 'ogpu';
 
 export declare const GAMELIB_VERSION: number;
 
@@ -48,3 +48,42 @@ export interface DynamicInstances {
 export declare function createDynamicInstances(
     gpu: GPU, geoKey: string, maxCount: number, opts: { primitives: PrimitiveTable },
 ): DynamicInstances;
+
+export interface PostRenderParams {
+    focusDepth: number;
+    focusY: number;
+    subTexel: [number, number];
+    time: number;
+    iris: number;
+    flash: number;
+    edge?: { amount: number };
+}
+
+export interface PostChainOpts {
+    resolution: () => { width: number; height: number };
+    tiltShift?: { taps?: number; depthRange?: [number, number]; band?: [number, number] };
+    bloom?: { enabled?: boolean; threshold?: number; intensity?: number };
+    grade?: {
+        shadowTint?: [number, number, number];
+        highlightTint?: [number, number, number];
+        lift?: [number, number, number];
+        edgeColor?: [number, number, number];
+        edgeTint?: [number, number, number];
+    };
+    dither?: { levels?: number; strength?: number; mix?: number };
+    vignette?: { floor?: number };
+    grain?: number;
+}
+
+export interface PostChain {
+    target: RenderTarget;
+    readonly width: number;
+    readonly height: number;
+    readonly passes: number;
+    render(scene: Transform, camera: import('ogpu').Camera, params: PostRenderParams): void;
+    resize(): void;
+    configure(partial: Partial<Omit<PostChainOpts, 'resolution'>>): void;
+    destroy(): void;
+}
+
+export declare function createPostChain(renderer: Renderer, gpu: GPU, opts: PostChainOpts): PostChain;

@@ -6,3 +6,4 @@ export const GAMELIB_VERSION = 1;
 export { instanceMatrix, makeInstanceMatrix } from './instancing/matrix.js';
 export { createBatcher } from './instancing/batcher.js';
 export { createDynamicInstances } from './instancing/dynamic.js';
+export { createPostChain } from './post/chain.js';
