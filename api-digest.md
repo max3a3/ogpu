@@ -409,7 +409,7 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
 
 ### src/modules/gamelib/lighting/lights.js
-- fn `createLighting(gpu, { shader, slots = { warm: 6, cold: 2 }, hemisphere = { sky: [0.2, 0.3, 0.45], ground…)`
+- fn `createLighting(gpu, { slots = { warm: 6, cold: 2 }, hemisphere = { sky: [0.2, 0.3, 0.45], ground: [0.14,…)`
 
 ### src/modules/gamelib/lighting/materials.js
 - fn `hexRgb(hex)`

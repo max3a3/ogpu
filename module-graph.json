@@ -1,10 +1,10 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 209,
-    "edges": 381,
+    "nodes": 210,
+    "edges": 383,
     "modules": 144,
-    "shaders": 58,
+    "shaders": 59,
     "external": 7
   },
   "hubs": [
@@ -968,7 +968,13 @@
       "id": "src/modules/gamelib/lighting/lights.js",
       "type": "module",
       "inDegree": 1,
-      "outDegree": 1
+      "outDegree": 3
+    },
+    {
+      "id": "src/modules/gamelib/lighting/lit.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
     },
     {
       "id": "src/modules/gamelib/lighting/materials.js",
@@ -991,7 +997,7 @@
     {
       "id": "src/modules/gamelib/lighting/variant.js",
       "type": "module",
-      "inDegree": 2,
+      "inDegree": 3,
       "outDegree": 0
     },
     {
@@ -2493,6 +2499,14 @@
     {
       "from": "src/modules/gamelib/lighting/lights.js",
       "to": "pkg:ogpu"
+    },
+    {
+      "from": "src/modules/gamelib/lighting/lights.js",
+      "to": "src/modules/gamelib/lighting/lit.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/lighting/lights.js",
+      "to": "src/modules/gamelib/lighting/variant.js"
     },
     {
       "from": "src/modules/gamelib/lighting/materials.js",

@@ -3,20 +3,28 @@
 // and per-channel colour multipliers are the game's: it passes final
 // colour/intensity per source. Struct layout must match lit.wgsl `Lights`
 // (flat fields: hemi, fog, hero, warm0..5, cold0..1, shadowParams).
-import { UniformBuffer } from 'ogpu';
+import { Shader, UniformBuffer } from 'ogpu';
+import litSource from './lit.wgsl?raw';
+import { plainVariant } from './variant.js';
+
+const PLAIN_BODY = [
+    'let model = object.modelMatrix;',
+    'let tint = vec4f(1.0);',
+    'out.normal = object.normalMatrix * in.normal;',
+].join('\n    ');
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const zeroLight = (range) => ({ pos: [0, -10, 0, range], color: [0, 0, 0, 0] });
 
 export function createLighting(gpu, {
-    shader,
     slots = { warm: 6, cold: 2 },
     hemisphere = { sky: [0.2, 0.3, 0.45], ground: [0.14, 0.1, 0.07], intensity: 0.7 },
     fog = { color: [0.02, 0.03, 0.05], density: 0.0045 },
     hero = { pos: [0, 1.8, 0, 22], color: [1, 0.5, 0.2, 4.6] },
     shadowParams = [32, 30, 1, 40],
 } = {}) {
-    if (!shader) throw new Error('createLighting: { shader } is required (the lit shader)');
+    const shader = new Shader(gpu, { label: 'lit', code: plainVariant(litSource, PLAIN_BODY, 'lit') });
+    const shaderInstanced = new Shader(gpu, { label: 'lit-instanced', code: litSource });
     const lightsDef = shader.defs?.uniforms?.lights;
     if (!lightsDef) throw new Error('createLighting: lit shader has no lights uniform');
     const buffer = new UniformBuffer(gpu, lightsDef, undefined, { label: 'lights' });
@@ -47,7 +55,7 @@ export function createLighting(gpu, {
     upload();
 
     return {
-        buffer, values,
+        buffer, values, shader, shaderInstanced,
         setHero(pos, color) {
             values.heroPos = pos;
             values.heroColor = color;

@@ -283,6 +283,10 @@ export interface LightingSource {
 export interface Lighting {
     buffer: import('ogpu').UniformBuffer;
     values: LightingValues;
+    /** Plain lit shader variant. */
+    shader: import('ogpu').Shader;
+    /** Instanced lit shader variant. */
+    shaderInstanced: import('ogpu').Shader;
     setHero(pos: [number, number, number, number], color: [number, number, number, number]): void;
     select(
         pool: 'warm' | 'cold',
@@ -295,8 +299,7 @@ export interface Lighting {
 
 export declare function createLighting(
     gpu: import('ogpu').GPU,
-    opts: {
-        shader: import('ogpu').Shader;
+    opts?: {
         slots?: { warm?: number; cold?: number };
         hemisphere?: { sky: RgbTuple; ground: RgbTuple; intensity: number };
         fog?: { color: RgbTuple; density: number };
