@@ -392,6 +392,8 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { createFlash } from './anim/flash.js'
 - re-export { createPixelCamera } from './camera/pixel-camera.js'
 - re-export { bindOrbitInput } from './camera/orbit-input.js'
+- re-export { createHeightfieldShadows } from './lighting/shadow.js'
+- re-export { plainVariant } from './lighting/variant.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -403,6 +405,12 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 ### src/modules/gamelib/instancing/matrix.js
 - fn `instanceMatrix(out, offset, position, scale, euler = [0, 0, 0])`
 - fn `makeInstanceMatrix(position, scale, euler = [0, 0, 0])`
+
+### src/modules/gamelib/lighting/shadow.js
+- fn `createHeightfieldShadows(gpu, renderer, { size = 512, span = 32, top = 30, near = 1, far = 40 } = {})`
+
+### src/modules/gamelib/lighting/variant.js
+- fn `plainVariant(source, plainBody, label = 'shader')`
 
 ### src/modules/gamelib/particles/ambient.js
 - fn `createDriftField({ count, rand, sizeRange = null, radiusRange = [3, 9] })`

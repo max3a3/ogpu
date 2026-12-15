@@ -1,10 +1,10 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 204,
-    "edges": 372,
-    "modules": 140,
-    "shaders": 57,
+    "nodes": 207,
+    "edges": 377,
+    "modules": 142,
+    "shaders": 58,
     "external": 7
   },
   "hubs": [
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 36,
+      "inDegree": 37,
       "outDegree": 0
     },
     {
@@ -944,7 +944,7 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 12
+      "outDegree": 14
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -960,6 +960,24 @@
     },
     {
       "id": "src/modules/gamelib/instancing/matrix.js",
+      "type": "module",
+      "inDegree": 2,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/lighting/shadow.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 3
+    },
+    {
+      "id": "src/modules/gamelib/lighting/shadow.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/lighting/variant.js",
       "type": "module",
       "inDegree": 2,
       "outDegree": 0
@@ -2418,6 +2436,14 @@
     },
     {
       "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/lighting/shadow.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/lighting/variant.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
       "to": "src/modules/gamelib/particles/ambient.js"
     },
     {
@@ -2443,6 +2469,18 @@
     {
       "from": "src/modules/gamelib/instancing/dynamic.js",
       "to": "src/modules/gamelib/instancing/batcher.js"
+    },
+    {
+      "from": "src/modules/gamelib/lighting/shadow.js",
+      "to": "pkg:ogpu"
+    },
+    {
+      "from": "src/modules/gamelib/lighting/shadow.js",
+      "to": "src/modules/gamelib/lighting/shadow.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/lighting/shadow.js",
+      "to": "src/modules/gamelib/lighting/variant.js"
     },
     {
       "from": "src/modules/gamelib/post/chain.js",

@@ -15,3 +15,5 @@ export { createPartKit } from './anim/parts.js';
 export { createFlash } from './anim/flash.js';
 export { createPixelCamera } from './camera/pixel-camera.js';
 export { bindOrbitInput } from './camera/orbit-input.js';
+export { createHeightfieldShadows } from './lighting/shadow.js';
+export { plainVariant } from './lighting/variant.js';

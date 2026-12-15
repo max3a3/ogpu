@@ -199,6 +199,23 @@ export declare function createPixelCamera(
 
 export declare function bindOrbitInput(view: PixelCamera, canvas: HTMLCanvasElement, win: Window): () => void;
 
+export declare function plainVariant(source: string, plainBody: string, label?: string): string;
+
+export interface HeightfieldShadows {
+    readonly view: GPUTextureView;
+    sampler: GPUSampler;
+    /** [span, top, near, far] for the receiver's shadowParams uniform. */
+    params: [number, number, number, number];
+    resize(size: number): void;
+    render(scene: import('ogpu').Transform, casters: import('ogpu').Mesh[], lightPos: [number, number, number]): number;
+}
+
+export declare function createHeightfieldShadows(
+    gpu: import('ogpu').GPU,
+    renderer: import('ogpu').Renderer,
+    opts?: { size?: number; span?: number; top?: number; near?: number; far?: number },
+): HeightfieldShadows;
+
 export declare function drawBar(
     bb: Billboards,
     pos: Vec3Tuple,
