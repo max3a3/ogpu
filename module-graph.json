@@ -1,10 +1,10 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 193,
-    "edges": 358,
-    "modules": 130,
-    "shaders": 56,
+    "nodes": 196,
+    "edges": 363,
+    "modules": 132,
+    "shaders": 57,
     "external": 7
   },
   "hubs": [
@@ -158,7 +158,7 @@
       "id": "examples/gamelib/GamelibExample.js",
       "type": "module",
       "inDegree": 1,
-      "outDegree": 3
+      "outDegree": 4
     },
     {
       "id": "examples/gltf/GLTF.js",
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 34,
+      "inDegree": 35,
       "outDegree": 0
     },
     {
@@ -893,10 +893,28 @@
       "outDegree": 0
     },
     {
+      "id": "src/modules/gamelib/billboard/bar.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/billboard/batch.js",
+      "type": "module",
+      "inDegree": 2,
+      "outDegree": 2
+    },
+    {
+      "id": "src/modules/gamelib/billboard/billboard.wgsl",
+      "type": "shader",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 4
+      "outDegree": 6
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -1281,6 +1299,10 @@
     {
       "from": "examples/gamelib/GamelibExample.js",
       "to": "pkg:ogpu"
+    },
+    {
+      "from": "examples/gamelib/GamelibExample.js",
+      "to": "src/modules/gamelib/billboard/batch.js"
     },
     {
       "from": "examples/gltf/GLTF.js",
@@ -2297,6 +2319,22 @@
     {
       "from": "src/modules/CubeMap.js",
       "to": "src/core/Texture.js"
+    },
+    {
+      "from": "src/modules/gamelib/billboard/batch.js",
+      "to": "pkg:ogpu"
+    },
+    {
+      "from": "src/modules/gamelib/billboard/batch.js",
+      "to": "src/modules/gamelib/billboard/billboard.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/billboard/bar.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/billboard/batch.js"
     },
     {
       "from": "src/modules/gamelib/index.js",

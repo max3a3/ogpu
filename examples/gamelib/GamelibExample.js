@@ -1,4 +1,5 @@
-import { Box, Camera, Mesh, Renderer, RenderPipeline, Shader, Transform, blit } from 'ogpu';
+import { Box, Camera, Mesh, Renderer, RenderPipeline, Shader, Texture, Transform, blit } from 'ogpu';
+import { createBillboards } from '../../src/modules/gamelib/billboard/batch.js';
 import fullscreenShader from './fullscreen.wgsl?raw';
 import boxShader from './box.wgsl?raw';
 
@@ -35,12 +36,38 @@ export class GamelibExample {
         });
         this.box.setParent(this.scene);
 
+        // Two independent billboard instances (no shared state) + overflow test.
+        const cnv = document.createElement('canvas');
+        cnv.width = cnv.height = 64;
+        const g2d = cnv.getContext('2d');
+        const grad = g2d.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        g2d.fillStyle = grad;
+        g2d.fillRect(0, 0, 64, 64);
+        const glowTex = new Texture(this.gpu, { label: 'gamelib-example-glow', src: cnv, format: 'rgba8unorm-srgb', generateMipmaps: true });
+        await glowTex.ready;
+        const sampler = this.gpu.device.createSampler({ magFilter: 'linear', minFilter: 'linear', addressModeU: 'clamp-to-edge', addressModeV: 'clamp-to-edge' });
+        this.bbGlow = createBillboards(this.gpu, this.scene, { texture: glowTex.createView(), sampler });
+        this.bbSolid = createBillboards(this.gpu, this.scene, { texture: glowTex.createView(), sampler, maxAdditive: 8, maxAlpha: 8 });
+        this.bbGlow.begin();
+        for (let i = 0; i < 170; i++) this.bbGlow.glow([0, 0, 0], [0.1, 0.1], [1, 0.6, 0.2], 0.5);
+        this.bbGlow.end();
+        window.__gamelibTest = { glowAfterOverflow: this.bbGlow.glowCount };
+
         this.gpu.renderer.add(this.update);
     }
 
-    update = ({ deltaTime }) => {
+    update = ({ deltaTime, time }) => {
         this.box.rotation.y += deltaTime * 0.7;
         this.box.rotation.x += deltaTime * 0.3;
+        this.bbGlow.begin();
+        this.bbGlow.glow([Math.cos(time * 1.3) * 1.4, 0.6, Math.sin(time * 1.3) * 1.4], [0.7, 0.7], [1, 0.6, 0.25], 0.5);
+        this.bbGlow.end();
+        this.bbSolid.begin();
+        this.bbSolid.solid([0, 1.15, 0], [0.9, 0.12], [0.8, 0.2, 0.15], 0.9);
+        this.bbSolid.solid([0, 1.15, 0], [0.9, 0.12], [0.25, 0.8, 0.3], 1, 0.5);
+        this.bbSolid.end();
         const encoder = this.gpu.device.createCommandEncoder({ label: 'gamelib-example-bg' });
         blit(encoder, {
             pipeline: this.bgPipeline,

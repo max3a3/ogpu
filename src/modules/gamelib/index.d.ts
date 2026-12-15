@@ -87,3 +87,35 @@ export interface PostChain {
 }
 
 export declare function createPostChain(renderer: Renderer, gpu: GPU, opts: PostChainOpts): PostChain;
+
+export type RgbTuple = [number, number, number];
+
+export interface Billboards {
+    begin(): void;
+    glow(pos: Vec3Tuple, size: [number, number], color: RgbTuple, alpha: number): void;
+    soft(pos: Vec3Tuple, size: [number, number], color: RgbTuple, alpha: number): void;
+    solid(pos: Vec3Tuple, size: [number, number], color: RgbTuple, alpha: number, fraction?: number): void;
+    end(): void;
+    dispose(): void;
+    readonly glowCount: number;
+    readonly alphaCount: number;
+}
+
+export declare function createBillboards(
+    gpu: GPU,
+    parent: Transform,
+    opts: { texture: GPUTextureView; sampler: GPUSampler; maxAdditive?: number; maxAlpha?: number },
+): Billboards;
+
+export declare function drawBar(
+    bb: Billboards,
+    pos: Vec3Tuple,
+    fraction: number,
+    style: {
+        width: number;
+        height: number;
+        border?: number;
+        fg: { color: RgbTuple; alpha: number };
+        bg: { color: RgbTuple; alpha: number };
+    },
+): void;

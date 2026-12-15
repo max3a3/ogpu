@@ -352,12 +352,20 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - fn `mulberryStep(a)`
 - fn `mulberry32(seed)`
 
+### src/modules/gamelib/billboard/bar.js
+- fn `drawBar(bb, pos, fraction, { width, height, border = 0.03, fg, bg })`
+
+### src/modules/gamelib/billboard/batch.js
+- fn `createBillboards(gpu, parent, { texture, sampler, maxAdditive = MAX_GLOW_DEFAULT, maxAlpha = MAX_ALPHA_DEF…)`
+
 ### src/modules/gamelib/index.js
 - const `GAMELIB_VERSION`
 - re-export { instanceMatrix, makeInstanceMatrix } from './instancing/matrix.js'
 - re-export { createBatcher } from './instancing/batcher.js'
 - re-export { createDynamicInstances } from './instancing/dynamic.js'
 - re-export { createPostChain } from './post/chain.js'
+- re-export { createBillboards } from './billboard/batch.js'
+- re-export { drawBar } from './billboard/bar.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`

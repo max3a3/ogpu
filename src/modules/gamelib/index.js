@@ -7,3 +7,5 @@ export { instanceMatrix, makeInstanceMatrix } from './instancing/matrix.js';
 export { createBatcher } from './instancing/batcher.js';
 export { createDynamicInstances } from './instancing/dynamic.js';
 export { createPostChain } from './post/chain.js';
+export { createBillboards } from './billboard/batch.js';
+export { drawBar } from './billboard/bar.js';
