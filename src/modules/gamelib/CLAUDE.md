@@ -24,3 +24,7 @@ Signatures live in repo-root `api-digest.md`. This file is gotchas only.
 
 - Depth linearisation in the post chain assumes an **orthographic**
   camera. Perspective support is out of scope.
+- `anim/pose.js` is procedural animation (pure functions of phase/time).
+  It is not `@modules/Animation`, which plays baked keyframe clips. Use
+  pose functions for characters built from primitives; use Animation for
+  imported clips.

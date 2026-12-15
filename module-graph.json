@@ -1,9 +1,9 @@
 {
   "description": "Static module dependency graph of src/ for agent navigation. nodes: source files (module), ?raw shaders (shader), packages (external). edges: imports. inDegree = import hubs. Regenerate via scripts/build-module-graph.mjs.",
   "stats": {
-    "nodes": 199,
-    "edges": 366,
-    "modules": 135,
+    "nodes": 202,
+    "edges": 370,
+    "modules": 138,
     "shaders": 57,
     "external": 7
   },
@@ -517,7 +517,7 @@
     {
       "id": "pkg:ogpu",
       "type": "external",
-      "inDegree": 35,
+      "inDegree": 36,
       "outDegree": 0
     },
     {
@@ -887,6 +887,24 @@
       "outDegree": 1
     },
     {
+      "id": "src/modules/gamelib/anim/flash.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "id": "src/modules/gamelib/anim/parts.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 1
+    },
+    {
+      "id": "src/modules/gamelib/anim/pose.js",
+      "type": "module",
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
       "id": "src/modules/gamelib/app/rng.js",
       "type": "module",
       "inDegree": 1,
@@ -914,7 +932,7 @@
       "id": "src/modules/gamelib/index.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 8
+      "outDegree": 10
     },
     {
       "id": "src/modules/gamelib/instancing/batcher.js",
@@ -980,7 +998,7 @@
       "id": "src/modules/gamelib/sim.js",
       "type": "module",
       "inDegree": 0,
-      "outDegree": 2
+      "outDegree": 3
     },
     {
       "id": "src/modules/GLTFLoader.js",
@@ -2339,12 +2357,24 @@
       "to": "src/core/Texture.js"
     },
     {
+      "from": "src/modules/gamelib/anim/parts.js",
+      "to": "pkg:ogpu"
+    },
+    {
       "from": "src/modules/gamelib/billboard/batch.js",
       "to": "pkg:ogpu"
     },
     {
       "from": "src/modules/gamelib/billboard/batch.js",
       "to": "src/modules/gamelib/billboard/billboard.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/anim/flash.js"
+    },
+    {
+      "from": "src/modules/gamelib/index.js",
+      "to": "src/modules/gamelib/anim/parts.js"
     },
     {
       "from": "src/modules/gamelib/index.js",
@@ -2409,6 +2439,10 @@
     {
       "from": "src/modules/gamelib/post/chain.js",
       "to": "src/modules/gamelib/post/tiltshift.wgsl"
+    },
+    {
+      "from": "src/modules/gamelib/sim.js",
+      "to": "src/modules/gamelib/anim/pose.js"
     },
     {
       "from": "src/modules/gamelib/sim.js",

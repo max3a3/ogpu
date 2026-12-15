@@ -27,3 +27,11 @@ export declare function ballistic(opts?: {
     shrinkWindow?: number;
     shrinkRate?: number;
 }): (p: any, dt: number) => boolean;
+
+// Pose maths (pure functions of phase/time).
+export declare function walkSwing(phase: number, speed01: number, amplitude: number): number;
+export declare function bob(phase: number, speed01: number, height: number): number;
+export declare function squashStretch(phase: number, amount: number): number;
+export declare function easeOutCubic(u: number): number;
+export declare function keyed(t01: number, keys: [number, number, string?][]): number;
+export declare function pulseWindow(t01: number, start: number, end: number): number;

@@ -348,6 +348,20 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
   - createView()
   - destroy()
 
+### src/modules/gamelib/anim/flash.js
+- fn `createFlash(materials)`
+
+### src/modules/gamelib/anim/parts.js
+- fn `createPartKit({ geometries, shader, resolveMaterial, onPart } = {})`
+
+### src/modules/gamelib/anim/pose.js
+- fn `walkSwing(phase, speed01, amplitude)`
+- fn `bob(phase, speed01, height)`
+- fn `squashStretch(phase, amount)`
+- fn `easeOutCubic(u)`
+- fn `keyed(t01, keys)`
+- fn `pulseWindow(t01, start, end)`
+
 ### src/modules/gamelib/app/rng.js
 - fn `mulberryStep(a)`
 - fn `mulberry32(seed)`
@@ -368,6 +382,8 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 - re-export { drawBar } from './billboard/bar.js'
 - re-export { drawAsBillboards, drawAsInstances } from './particles/render.js'
 - re-export { createDriftField, dustPosition, mistPosition } from './particles/ambient.js'
+- re-export { createPartKit } from './anim/parts.js'
+- re-export { createFlash } from './anim/flash.js'
 
 ### src/modules/gamelib/instancing/batcher.js
 - fn `baseData(gpu, primitives, geoKey)`
@@ -400,6 +416,7 @@ Terse public-surface index of `src/` for navigation: read a file’s API without
 ### src/modules/gamelib/sim.js
 - re-export { mulberry32, mulberryStep } from './app/rng.js'
 - re-export { createPool, dragIntegrator, ballistic } from './particles/pool.js'
+- re-export { walkSwing, bob, squashStretch, keyed, pulseWindow, easeOutCubic } from './anim/pose.js'
 
 ### src/modules/gsplat/GaussianSplat.js
 - **class GaussianSplat** extends Mesh

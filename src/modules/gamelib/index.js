@@ -11,3 +11,5 @@ export { createBillboards } from './billboard/batch.js';
 export { drawBar } from './billboard/bar.js';
 export { drawAsBillboards, drawAsInstances } from './particles/render.js';
 export { createDriftField, dustPosition, mistPosition } from './particles/ambient.js';
+export { createPartKit } from './anim/parts.js';
+export { createFlash } from './anim/flash.js';

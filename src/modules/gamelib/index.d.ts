@@ -40,6 +40,8 @@ export declare function createBatcher(gpu: GPU, opts: { primitives: PrimitiveTab
 
 export interface DynamicInstances {
     geometry: Geometry;
+    /** CPU staging buffer, maxCount * 20 floats. */
+    readonly data: Float32Array;
     write(packed: Float32Array, count: number): void;
     setCount(count: number): void;
     readonly maxCount: number;
@@ -131,6 +133,41 @@ export declare function drawAsInstances(
     writeMatrix: (p: any, buf: Float32Array, i: number) => boolean,
 ): number;
 
+export interface Rig {
+    root: Transform;
+    joints: Map<string, Transform>;
+    joint(name: string, pos: Vec3Tuple, parent?: Transform): Transform;
+    detach(): void;
+    destroy(): void;
+}
+
+export interface PartKit {
+    part(parent: Transform, geo: Geometry, mat: unknown, scale: Vec3Tuple, pos: Vec3Tuple, euler?: Vec3Tuple): Mesh;
+    box(p: Transform, m: unknown, s: Vec3Tuple, x: number, y: number, z: number, rx?: number, ry?: number, rz?: number): Mesh;
+    cyl(p: Transform, m: unknown, s: Vec3Tuple, x: number, y: number, z: number, rx?: number, ry?: number, rz?: number): Mesh;
+    sph(p: Transform, m: unknown, s: Vec3Tuple, x: number, y: number, z: number, rx?: number, ry?: number, rz?: number): Mesh;
+    cone(p: Transform, m: unknown, s: Vec3Tuple, x: number, y: number, z: number, rx?: number, ry?: number, rz?: number): Mesh;
+    limb(parent: Transform, mat: unknown, a: Vec3Tuple, b: Vec3Tuple, r: number): Mesh;
+    rig(parent: Transform): Rig;
+}
+
+export declare function createPartKit(opts: {
+    geometries: Record<string, Geometry>;
+    shader: Shader;
+    resolveMaterial?: (key: string) => unknown;
+    onPart?: (mesh: Mesh, mat: unknown) => void;
+}): PartKit;
+
+export interface FlashController {
+    /** Flash by colour × amount01; uploads only when the resulting rgb changes. */
+    set(color: RgbTuple, amount: number): void;
+    dispose(): void;
+}
+
+export declare function createFlash(
+    materials: { uniforms: import('ogpu').UniformBuffer }[],
+): FlashController;
+
 export declare function drawBar(
     bb: Billboards,
     pos: Vec3Tuple,
@@ -138,7 +175,8 @@ export declare function drawBar(
     style: {
         width: number;
         height: number;
-        border?: number;
+        /** Background margin per side; [x, y] when the axes differ. */
+        border?: number | [number, number];
         fg: { color: RgbTuple; alpha: number };
         bg: { color: RgbTuple; alpha: number };
     },
