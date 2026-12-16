@@ -24,6 +24,8 @@ Signatures live in repo-root `api-digest.md`. This file is gotchas only.
 
 - Depth linearisation in the post chain assumes an **orthographic**
   camera. Perspective support is out of scope.
+- After a device loss `renderer.gpu` is the same object with a new `.device`.
+  Cache GPU resources by `gpu.device`, never by `gpu`.
 - Deferred destruction is load-bearing: destroying UniformBuffers
   (flash `dispose`) or shadow targets (`resize`) immediately errors
   while a queued submit references them; both defer by 250 ms.

@@ -21,6 +21,7 @@ export function bindOrbitInput(view, canvas, win) {
     const onDbl = () => view.orbitReset();
     const onMenu = (e) => e.preventDefault();
     const onKey = (e) => {
+        if (e.repeat) return; // one quarter turn per press
         if (e.code === 'KeyQ') view.orbitBy(Math.PI / 2);
         else if (e.code === 'KeyE') view.orbitBy(-Math.PI / 2);
     };
